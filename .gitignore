@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+
+# Expo and builds
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+/android
+/ios
+*.apk
+*.aab
+
+# Secrets and signing (only the example is versioned)
+.env*
+!.env.example
+*.jks
+*.keystore
+*.p8
+*.p12
+*.key
+*.pem
+*.mobileprovision
+credentials.json
+google-services.json
+GoogleService-Info.plist
+service-account*.json
+
+# Tests, types and logs
+coverage/
+*.tsbuildinfo
+*.log
+.metro-health-check*
+
+# Other lockfiles: pnpm is the package manager
+package-lock.json
+yarn.lock
+
+# Editors, system and personal settings
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
+.idea/
+.vscode/
+.claude/settings.local.json

@@ -1,0 +1,6 @@
+.expo/
+dist/
+coverage/
+expo-env.d.ts
+pnpm-lock.yaml
+src/contracts/
