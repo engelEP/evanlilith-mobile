@@ -46,7 +46,7 @@ export function SiteTextField({
       name={`texts.${name}`}
       render={({ field }) => (
         <LocalizedField
-          label={t.site.texts[name]}
+          label={t.site.panels[name]}
           value={field.value}
           multiline={name !== "heroTitle"}
           disabled={disabled}

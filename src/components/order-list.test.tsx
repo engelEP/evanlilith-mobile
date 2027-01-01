@@ -4,6 +4,7 @@ import { AccessibilityInfo, Text } from "react-native";
 import { move } from "@/components/move";
 import { OrderList } from "@/components/order-list";
 import { TestProviders } from "@/test-support/test-providers";
+import { dragHandle, moveRow } from "@/test-support/drag-handle";
 
 describe("move", () => {
   it("moves an item without changing the original", () => {
@@ -21,9 +22,7 @@ describe("move", () => {
 });
 
 describe("OrderList", () => {
-  const button = (name: string) => screen.getByRole("button", { name });
-
-  async function renderList() {
+  async function renderList(disabled = false) {
     const onChange = jest.fn();
     await render(
       <OrderList
@@ -32,25 +31,50 @@ describe("OrderList", () => {
         nameOf={(item) => item}
         renderItem={(item) => <Text>{item}</Text>}
         onChange={onChange}
+        disabled={disabled}
       />,
       { wrapper: TestProviders },
     );
     return onChange;
   }
 
-  it("disables the ends", async () => {
+  const actionsOf = (name: string) =>
+    dragHandle(name).props.accessibilityActions.map(
+      (action: { name: string }) => action.name,
+    );
+
+  it("offers TalkBack only the moves that exist", async () => {
     await renderList();
-    expect(button("Subir Uno")).toBeDisabled();
-    expect(button("Bajar Uno")).toBeEnabled();
-    expect(button("Subir Tres")).toBeEnabled();
-    expect(button("Bajar Tres")).toBeDisabled();
+    expect(actionsOf("Uno")).toEqual(["down"]);
+    expect(actionsOf("Dos")).toEqual(["up", "down"]);
+    expect(actionsOf("Tres")).toEqual(["up"]);
   });
 
   it("gives the new order and announces the position", async () => {
     const announce = jest.spyOn(AccessibilityInfo, "announceForAccessibility");
     const onChange = await renderList();
-    await fireEvent.press(button("Bajar Uno"));
+    await moveRow("Uno", "down");
     expect(onChange).toHaveBeenCalledWith(["Dos", "Uno", "Tres"]);
     expect(announce).toHaveBeenCalledWith("Uno, posición 2 de 3");
+  });
+
+  it("gives the new order once a row is dropped somewhere else", async () => {
+    const onChange = await renderList();
+    const drop = (fromIndex: number, toIndex: number) =>
+      fireEvent(screen.getByTestId("sortable-rows"), "dragEnd", {
+        fromIndex,
+        toIndex,
+      });
+    await drop(1, 1);
+    expect(onChange).not.toHaveBeenCalled();
+    await drop(2, 0);
+    expect(onChange).toHaveBeenCalledWith(["Tres", "Uno", "Dos"]);
+  });
+
+  it("moves nothing while disabled", async () => {
+    const onChange = await renderList(true);
+    await moveRow("Uno", "down");
+    expect(dragHandle("Uno")).toBeDisabled();
+    expect(onChange).not.toHaveBeenCalled();
   });
 });

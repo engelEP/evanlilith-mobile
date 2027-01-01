@@ -70,7 +70,7 @@ pnpm validate       # format check, lint, typecheck, tests and expo-doctor
 - Function components and hooks. An effect is for synchronizing with something outside React, not for computing values from props or state.
 - Every effect cleans up its listeners, timers and requests.
 - Server data lives in TanStack Query. Do not copy it into state, except as the starting values of a form.
-- `FlatList` for lists, with stable keys: never the index.
+- `FlatList` for lists, with stable keys: never the index. Short lists that are reordered use `components/order-list.tsx`.
 - `Pressable` for anything pressable. Text always inside `Text`.
 - Styles with `StyleSheet.create` and tokens from `theme/`. No color, font or shared size written in a component.
 - Respect the safe areas, the Android back button and the keyboard. Nothing may be covered by it.

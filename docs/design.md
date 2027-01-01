@@ -76,6 +76,8 @@ Nothing under 14. Text must respect the font size of the phone: test at 200%.
 | Two-language field | One group with two labeled inputs, "Español" and "English". Never a tab that hides the missing one                     |
 | Status             | Small pill with **text**: Borrador on mist, Publicado on `successSoft`, Archivado with a border. Never color alone     |
 | Product row        | 4:5 photo with radius 12, name, price, status                                                                          |
+| Sortable row       | The content and, at the end, a 48 dp handle with six dots. Only the handle drags, so the list still scrolls            |
+| Read-only panel    | Thin border, radius 24. Title with a pencil at the end, then each value under its label                                |
 | Nail frame         | Photo inside the nail outline with a 4 px ink border. Only for collections and empty states                            |
 | Message            | Short, at the top: the bottom belongs to the main button and the keyboard. It does not carry the only copy of an error |
 
@@ -93,12 +95,12 @@ The orbit and sparkle paths are in the website: `src/components/common/orbit.tsx
 
 ## Motion
 
-| Element | Motion                                 |
-| ------- | -------------------------------------- |
-| Press   | Scale 0.97, 160 ms                     |
-| Screens | The platform's own transition          |
-| Sheets  | 280 ms in, 200 ms out                  |
-| Reorder | The row moves to its new place, 200 ms |
+| Element | Motion                                                       |
+| ------- | ------------------------------------------------------------ |
+| Press   | Scale 0.97, 160 ms                                           |
+| Screens | The platform's own transition                                |
+| Sheets  | 280 ms in, 200 ms out                                        |
+| Reorder | The row follows the finger, and the others make room, 200 ms |
 
 - Curves of the website: ease-out `(0.23, 1, 0.32, 1)`, ease-in-out `(0.77, 0, 0.175, 1)`, drawer `(0.32, 0.72, 0, 1)`.
 - Animate transform and opacity, on the UI thread.
@@ -110,7 +112,7 @@ The orbit and sparkle paths are in the website: `src/components/common/orbit.tsx
 - Touch targets of at least 48 × 48 dp.
 - Every control has a role, a name and its state for TalkBack. Decoration is hidden from it.
 - Errors are announced, and focus moves to the first wrong field.
-- Reordering works with buttons, not only by dragging.
+- Reordering does not depend on dragging: the handle also offers "move up" and "move down" as TalkBack actions.
 
 ## Avoid
 

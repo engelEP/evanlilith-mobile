@@ -11,7 +11,7 @@ export const draftKeys = {
   product: (id: string) => `product:${id}`,
   category: (id: string) => `category:${id}`,
   gallery: "gallery",
-  site: "site",
+  site: (panel: string) => `site:${panel}`,
 } as const;
 
 function draftFile<T>(key: string, schema: z.ZodType<T>) {

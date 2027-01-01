@@ -11,6 +11,8 @@ export interface ModalScreenProps {
   title: string;
   /** Also the Android back button. */
   onClose: () => void;
+  /** While saving: closing would hide how it ended. */
+  busy?: boolean;
   children: ReactNode;
   footer?: ReactNode;
   /** Leave off when the content is its own list. */
@@ -21,6 +23,7 @@ export interface ModalScreenProps {
 export function ModalScreen({
   title,
   onClose,
+  busy = false,
   children,
   footer,
   scroll,
@@ -32,11 +35,18 @@ export function ModalScreen({
       animationType="slide"
       statusBarTranslucent
       navigationBarTranslucent
-      onRequestClose={onClose}
+      onRequestClose={() => {
+        if (!busy) onClose();
+      }}
     >
       <Screen scroll={scroll} footer={footer}>
         <ScreenHeader title={title}>
-          <IconButton icon={X} label={t.common.close} onPress={onClose} />
+          <IconButton
+            icon={X}
+            label={t.common.close}
+            disabled={busy}
+            onPress={onClose}
+          />
         </ScreenHeader>
         {children}
       </Screen>

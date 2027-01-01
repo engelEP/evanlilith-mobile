@@ -11,7 +11,7 @@ import { Screen } from "@/components/screen";
 import { ScreenHeader } from "@/components/screen-header";
 import type { ImageResponse } from "@/contracts/admin-v1";
 import { GALLERY_MAX } from "@/features/gallery/gallery-limits";
-import { GalleryRow } from "@/features/gallery/gallery-row";
+import { PhotoRow } from "@/features/photos/photo-row";
 import {
   useGalleryList,
   type ReloadGallery,
@@ -141,7 +141,7 @@ export function GalleryEditor({
           </View>
         }
         renderItem={(image) => (
-          <GalleryRow
+          <PhotoRow
             image={image}
             disabled={list.saving}
             onEdit={() => setEditing(image)}
