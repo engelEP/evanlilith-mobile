@@ -21,3 +21,6 @@ jest.mock("expo-localization", () => ({
 jest.mock("expo-crypto", () => ({
   randomUUID: () => jest.requireActual("node:crypto").randomUUID(),
 }));
+jest.mock("react-native-sortables", () =>
+  jest.requireActual("@/test-support/fake-sortables"),
+);

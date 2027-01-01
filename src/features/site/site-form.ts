@@ -23,6 +23,11 @@ export const TEXT_KEYS = [
   "aboutText",
 ] as const satisfies readonly TextKey[];
 
+/** What is edited and saved together: each text, and all the channels. */
+export const SITE_PANELS = [...TEXT_KEYS, "contact"] as const;
+
+export type SitePanelId = (typeof SITE_PANELS)[number];
+
 const localized = z.object({ es: z.string(), en: z.string() });
 const channel = z.string();
 
@@ -47,12 +52,11 @@ export type SiteValues = z.infer<typeof siteSchema>;
 export type FieldPath = `contact.${Channel}` | `texts.${TextKey}.${Locale}`;
 
 /** In the order of the screen. */
-export const FIELD_PATHS: readonly FieldPath[] = [
-  ...TEXT_KEYS.flatMap((key) =>
-    LOCALES.map((locale) => `texts.${key}.${locale}` as const),
-  ),
-  ...CHANNELS.map((name) => `contact.${name}` as const),
-];
+export function fieldPaths(panel: SitePanelId): readonly FieldPath[] {
+  return panel === "contact"
+    ? CHANNELS.map((name) => `contact.${name}` as const)
+    : LOCALES.map((locale) => `texts.${panel}.${locale}` as const);
+}
 
 export function toFormValues({ contact, texts }: SettingsResponse): SiteValues {
   return {
@@ -78,13 +82,17 @@ export interface SiteChanges {
   changed: boolean;
 }
 
-/** Untouched values are neither sent nor checked. */
-export function siteChanges(base: SiteValues, values: SiteValues): SiteChanges {
+/** Of one panel. Untouched values are neither sent nor checked. */
+export function siteChanges(
+  panel: SitePanelId,
+  base: SiteValues,
+  values: SiteValues,
+): SiteChanges {
   const contact: NonNullable<SettingsUpdate["contact"]> = {};
   const texts: NonNullable<SettingsUpdate["texts"]> = {};
   const errors: Record<string, FieldCode> = {};
 
-  for (const name of CHANNELS) {
+  for (const name of panel === "contact" ? CHANNELS : []) {
     const before = base.contact[name].trim();
     const typed = values.contact[name];
     if (typed.trim() === before) continue;
@@ -93,12 +101,12 @@ export function siteChanges(base: SiteValues, values: SiteValues): SiteChanges {
     else if (value !== (before || null)) contact[name] = value;
   }
 
-  for (const key of TEXT_KEYS) {
-    const before = base.texts[key];
-    const es = values.texts[key].es.trim();
-    const en = values.texts[key].en.trim();
+  if (panel !== "contact") {
+    const before = base.texts[panel];
+    const es = values.texts[panel].es.trim();
+    const en = values.texts[panel].en.trim();
     if (es !== before.es.trim() || en !== before.en.trim()) {
-      texts[key] = { es, en };
+      texts[panel] = { es, en };
     }
   }
 

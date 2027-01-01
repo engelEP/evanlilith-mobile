@@ -25,7 +25,7 @@ Email and password. Logo on white. Errors are clear without saying which of the 
 - Search by name, and filter by status: all, published, draft, archived. The server does both.
 - Main action: new product.
 - Pull to refresh.
-- Order of the home page: move a featured product up or down, then save.
+- Order of the home page: drag the featured products by their handle, then save.
 
 ### 3. Product
 
@@ -47,17 +47,18 @@ Email and password. Logo on white. Errors are clear without saying which of the 
 
 ### 4. Collections
 
-List, create, edit, reorder, and delete when empty. A collection has a name and description in both languages, a color (lavender, petal, mist or outline) and one to three photos in order. It has no draft: everything is required. Warn, without blocking, when two neighbors share a color.
+List, create, edit, reorder by dragging, and delete when empty. A collection has a name and description in both languages, a color (lavender, petal, mist or outline) and one to three photos, reordered by dragging. It has no draft: everything is required. Warn, without blocking, when two neighbors share a color.
 
 ### 5. Gallery
 
-The photos of the gallery in order. Add from the photos already uploaded or from the phone, remove, reorder, save. Between 1 and 60. The whole list is saved at once.
+The photos of the gallery in order. Add from the photos already uploaded or from the phone, remove, reorder by dragging, save. Between 1 and 60. The whole list is saved at once.
 
 ### 6. Site texts and contact
 
 - Hero title, hero text and About text, in both languages.
 - WhatsApp, email, Instagram, Facebook and TikTok. An empty channel is hidden from the website.
-- Before the first save, the fields show what the website shows today.
+- The screen only shows the values, in one panel for each text and one for the contact. The pencil of a panel opens its editor, which saves that panel alone. A panel with a draft says so.
+- Before the first save, the panels show what the website shows today.
 
 ### 7. Settings
 

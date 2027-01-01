@@ -13,7 +13,7 @@ import {
   type FieldCode,
   type ImageResponse,
 } from "@/contracts/admin-v1";
-import { ModalScreen } from "@/features/photos/modal-screen";
+import { ModalScreen } from "@/components/modal-screen";
 import { altMaxLength } from "@/features/photos/photo-limits";
 import {
   changeUnfinished,

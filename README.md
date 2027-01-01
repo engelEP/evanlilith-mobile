@@ -50,5 +50,5 @@ Both need the account that owns the project in Expo (`pnpm dlx eas-cli@latest lo
 ## Pending
 
 - [ ] Keep a copy of the Android signing key (`eas credentials`) in a password manager. Without it, no update can be installed over the app
-- [ ] Try the app closed by Android with the camera open, TalkBack, and the font at 200% on a phone
+- [ ] Try the app closed by Android with the camera open, TalkBack, the font at 200%, and dragging to reorder on a phone
 - [ ] A larger original of the emblem for the icon: the current one is 146 px

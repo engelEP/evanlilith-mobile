@@ -16,7 +16,7 @@ import {
   type FieldCode,
   type ImageResponse,
 } from "@/contracts/admin-v1";
-import { ModalScreen } from "@/features/photos/modal-screen";
+import { ModalScreen } from "@/components/modal-screen";
 import { altMaxLength } from "@/features/photos/photo-limits";
 import { useFormDraft } from "@/hooks/use-form-draft";
 import { errorText, fieldErrorText } from "@/i18n/error-text";
@@ -92,6 +92,7 @@ export function AltEditor({ image, onClose, onSaved }: AltEditorProps) {
     <ModalScreen
       title={t.photos.altTitle}
       onClose={onClose}
+      busy={update.isPending}
       scroll
       footer={
         <>

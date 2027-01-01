@@ -13,7 +13,7 @@ const config: ExpoConfig = {
   name: "EvanLilith Admin",
   slug: "evanlilith-admin",
   scheme: "evanlilith-admin",
-  version: "1.1.0",
+  version: "1.2.0",
   platforms: ["android"],
   orientation: "portrait",
   userInterfaceStyle: "light",
@@ -21,7 +21,7 @@ const config: ExpoConfig = {
   icon: "./assets/images/emblem.png",
   android: {
     package: ANDROID_ID,
-    versionCode: 2,
+    versionCode: 3,
     // Unsaved forms and cached content must not leave the phone in a backup.
     allowBackup: false,
     blockedPermissions: ["android.permission.RECORD_AUDIO"],

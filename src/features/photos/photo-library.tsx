@@ -10,7 +10,7 @@ import { PhotoFrame } from "@/components/photo-frame";
 import { NextPage } from "@/components/next-page";
 import { Skeleton } from "@/components/skeleton";
 import type { ImageResponse } from "@/contracts/admin-v1";
-import { ModalScreen } from "@/features/photos/modal-screen";
+import { ModalScreen } from "@/components/modal-screen";
 import { fill } from "@/i18n/fill";
 import { useI18n } from "@/i18n/provider";
 import { borderWidth, colors, radius, spacing } from "@/theme/tokens";

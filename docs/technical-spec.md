@@ -25,7 +25,7 @@ Versions checked on 2026-12-26. Install Expo packages with `expo install`, which
 
 Not used, on purpose: the Supabase SDK, Redux or similar, AsyncStorage for anything private, NativeWind, UI kits, analytics, and notifications.
 
-Reordering uses "move up / move down" buttons first. They are accessible and need nothing else. Dragging can be added later with Gesture Handler and Reanimated.
+Reordering uses [react-native-sortables](https://github.com/MatiPl01/react-native-sortables), on top of Gesture Handler and Reanimated. It has no native code, so it reaches the installed app as an update. Only `components/sortable-rows.tsx` and `components/drag-handle.tsx` use it. Its rows are all mounted: it is for short lists, such as the gallery (60 at most).
 
 ## 2. The project
 

@@ -26,6 +26,7 @@ import { failure, json, mockFetch, type Call } from "@/test-support/fake-fetch";
 import { files } from "@/test-support/fake-file-system";
 import { testImage } from "@/test-support/fixtures";
 import { TestProviders } from "@/test-support/test-providers";
+import { moveRow } from "@/test-support/drag-handle";
 
 jest.mock("expo-file-system", () =>
   jest.requireActual("@/test-support/fake-file-system"),
@@ -336,7 +337,7 @@ describe("order", () => {
     });
     expect(button("Guardar orden")).toBeDisabled();
     expect(screen.queryByText("Dos vecinas comparten color")).toBeNull();
-    await press("Bajar Colección a");
+    await moveRow("Colección a", "down");
     expect(screen.getByText("Dos vecinas comparten color")).toBeOnTheScreen();
     await press("Guardar orden");
     await waitFor(() => expect(router.back).toHaveBeenCalled());
@@ -347,7 +348,7 @@ describe("order", () => {
     const { state } = await setup(<CollectionOrderScreen />, {
       write: () => failure(409, "CONFLICT"),
     });
-    await press("Bajar Colección a");
+    await moveRow("Colección a", "down");
     state.categories = [first, second, testCategory("c")];
     await press("Guardar orden");
     expect(await screen.findByText("No se guardó el orden")).toBeOnTheScreen();

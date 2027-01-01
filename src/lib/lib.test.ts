@@ -33,10 +33,10 @@ test.each(["{not json", '{"name":1}'])(
 
 test("keeps drafts apart and removes them all", () => {
   saveDraft(draftKeys.product("new"), { name: "a" });
-  saveDraft(draftKeys.site, { name: "b" });
+  saveDraft(draftKeys.site("contact"), { name: "b" });
   expect(readDraft(draftKeys.product("new"), schema)).toEqual({ name: "a" });
   removeAllDrafts();
-  expect(readDraft(draftKeys.site, schema)).toBeNull();
+  expect(readDraft(draftKeys.site("contact"), schema)).toBeNull();
 });
 
 test("returns only what changed, at the depth the API accepts", () => {

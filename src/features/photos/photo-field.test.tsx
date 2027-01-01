@@ -23,6 +23,7 @@ import {
 } from "@/features/photos/unfinished-store";
 import { failure, json, mockFetch } from "@/test-support/fake-fetch";
 import { testImage } from "@/test-support/fixtures";
+import { moveRow } from "@/test-support/drag-handle";
 
 jest.mock("expo-file-system", () =>
   jest.requireActual("@/features/photos/test-support/fake-photo-files"),
@@ -264,8 +265,7 @@ describe("PhotosField", () => {
   it("moves and removes", async () => {
     const onChange = await renderPhotos([one, two]);
     const user = userEvent.setup();
-    expect(button("Mover a la izquierda: Uno")).toBeDisabled();
-    await user.press(button("Mover a la derecha: Uno"));
+    await moveRow("Uno", "down");
     expect(onChange).toHaveBeenLastCalledWith([two, one]);
     await user.press(button("Quitar: Uno"));
     expect(onChange).toHaveBeenLastCalledWith([two]);

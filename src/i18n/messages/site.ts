@@ -3,9 +3,10 @@ import { defineMessages } from "@/i18n/define-messages";
 export const site = defineMessages({
   es: {
     title: "Textos y contacto",
-    textsSection: "Textos del sitio",
-    contactSection: "Contacto",
-    texts: {
+    edit: "Editar: {name}",
+    editText: "Editar texto",
+    panels: {
+      contact: "Contacto",
       heroTitle: "Título de portada",
       heroText: "Texto de portada",
       aboutText: "Texto sobre el negocio",
@@ -21,16 +22,18 @@ export const site = defineMessages({
     profileHelp: "Escribe @usuario o pega la dirección del perfil.",
     hidden: "Vacío: no aparece en el sitio.",
     willUse: "En el sitio: {value}",
-    save: "Guardar",
-    saved: "Se guardaron los textos y el contacto",
+    unsaved: "Cambios sin guardar",
+    notShown: "No aparece en el sitio",
+    saved: "Se guardaron los cambios",
     saveFailed: "No se guardó",
     restored: "Recuperamos cambios sin guardar",
   },
   en: {
     title: "Texts and contact",
-    textsSection: "Website texts",
-    contactSection: "Contact",
-    texts: {
+    edit: "Edit: {name}",
+    editText: "Edit text",
+    panels: {
+      contact: "Contact",
       heroTitle: "Home page title",
       heroText: "Home page text",
       aboutText: "About text",
@@ -46,8 +49,9 @@ export const site = defineMessages({
     profileHelp: "Type @username or paste the profile address.",
     hidden: "Empty: it does not appear on the website.",
     willUse: "On the website: {value}",
-    save: "Save",
-    saved: "Texts and contact were saved",
+    unsaved: "Unsaved changes",
+    notShown: "It does not appear on the website",
+    saved: "The changes were saved",
     saveFailed: "It was not saved",
     restored: "We recovered unsaved changes",
   },

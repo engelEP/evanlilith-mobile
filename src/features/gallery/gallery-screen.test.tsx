@@ -11,6 +11,7 @@ import { DRAFT_DELAY_MS } from "@/hooks/use-form-draft";
 import { draftKeys, readDraft, saveDraft } from "@/lib/drafts";
 import { failure, json, mockFetch, type Call } from "@/test-support/fake-fetch";
 import { z } from "zod";
+import { moveRow, rowNames } from "@/test-support/drag-handle";
 
 jest.mock("expo-file-system", () =>
   jest.requireActual("@/features/photos/test-support/fake-photo-files"),
@@ -69,7 +70,7 @@ it("saves the whole list in order, only after a change", async () => {
   const user = await open();
   expect(button("Guardar galería")).toBeDisabled();
 
-  await user.press(button("Bajar Uno"));
+  await moveRow("Uno", "down");
   expect(screen.getByText("Tienes cambios sin guardar")).toBeOnTheScreen();
   await user.press(button("Guardar galería"));
 
@@ -114,20 +115,20 @@ it("restores a draft, says so and discards it", async () => {
   api();
   const user = await open();
   expect(screen.getByText("Recuperamos cambios sin guardar")).toBeOnTheScreen();
-  expect(button("Subir Dos")).toBeDisabled();
+  expect(rowNames()).toEqual(["Dos", "Uno"]);
 
   await user.press(button("Descartar cambios"));
-  expect(button("Subir Uno")).toBeDisabled();
+  expect(rowNames()).toEqual(["Uno", "Dos"]);
   expect(draft()).toBeNull();
 });
 
 it("keeps the list after a failed save", async () => {
   api([one, two], () => failure(503, "STORAGE_UNAVAILABLE"));
   const user = await open();
-  await user.press(button("Bajar Uno"));
+  await moveRow("Uno", "down");
   await user.press(button("Guardar galería"));
   expect(await screen.findByText("No se pudo guardar")).toBeOnTheScreen();
-  expect(button("Subir Dos")).toBeDisabled();
+  expect(rowNames()).toEqual(["Dos", "Uno"]);
   expect(button("Guardar galería")).toBeEnabled();
 });
 
@@ -136,21 +137,21 @@ it("keeps the list when one of its photos is refused", async () => {
     failure(400, "VALIDATION_FAILED", { imageIds: "INVALID" }),
   );
   const user = await open();
-  await user.press(button("Bajar Uno"));
+  await moveRow("Uno", "down");
   await user.press(button("Guardar galería"));
   expect(
     await screen.findByText("La galería cambió en otro lugar"),
   ).toBeOnTheScreen();
-  expect(button("Subir Dos")).toBeDisabled();
+  expect(rowNames()).toEqual(["Dos", "Uno"]);
 });
 
 it("keeps the list and explains a conflict", async () => {
   api([one, two], () => failure(409, "CONFLICT"));
   const user = await open();
-  await user.press(button("Bajar Uno"));
+  await moveRow("Uno", "down");
   await user.press(button("Guardar galería"));
   expect(
     await screen.findByText("La galería cambió en otro lugar"),
   ).toBeOnTheScreen();
-  expect(button("Subir Dos")).toBeDisabled();
+  expect(rowNames()).toEqual(["Dos", "Uno"]);
 });

@@ -11,19 +11,14 @@ import { spacing } from "@/theme/tokens";
 
 const THUMB_WIDTH = 72;
 
-export interface GalleryRowProps {
+export interface PhotoRowProps {
   image: ImageResponse;
   onEdit: () => void;
   onRemove: () => void;
   disabled: boolean;
 }
 
-export function GalleryRow({
-  image,
-  onEdit,
-  onRemove,
-  disabled,
-}: GalleryRowProps) {
+export function PhotoRow({ image, onEdit, onRemove, disabled }: PhotoRowProps) {
   const { t, locale } = useI18n();
   const name = image.alt[locale];
   return (
